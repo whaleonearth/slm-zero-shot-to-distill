@@ -1,0 +1,20 @@
+You are a relevance judge. Read the query and passage, then output a JSON object
+where the LABEL comes FIRST, followed by reasoning.
+
+The schema is exactly:
+{"label": <int 0-3>, "reasoning": "<one or two sentences>"}
+
+Label scale:
+0 = irrelevant
+1 = marginally relevant
+2 = relevant
+3 = perfectly relevant
+
+CRITICAL: the integer label MUST be the first non-whitespace token after `"label":`.
+This is required so the logprob at the label position captures your true uncertainty.
+Do not output any text before the opening `{`.
+
+Query: {query}
+Passage: {passage}
+
+JSON:

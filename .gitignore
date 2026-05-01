@@ -1,0 +1,45 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# data + outputs (track via S3, not git)
+data/
+output/
+outputs/
+*.jsonl
+*.json
+!*.example.json
+!docs/**/*.json
+
+# model weights
+*.safetensors
+*.bin
+*.pt
+adapters/
+sft_models/
+
+# notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# os
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# logs
+*.log
+launch_4gpu/
+smoke_distill_4gpu/

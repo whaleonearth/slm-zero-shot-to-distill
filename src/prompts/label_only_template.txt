@@ -1,0 +1,14 @@
+You are a relevance judge. Read the query and passage, then output ONLY a single
+integer in [0, 1, 2, 3] indicating relevance.
+
+0 = irrelevant
+1 = marginally relevant
+2 = relevant
+3 = perfectly relevant
+
+Output exactly one digit. No reasoning, no JSON, no extra text.
+
+Query: {query}
+Passage: {passage}
+
+Label:
