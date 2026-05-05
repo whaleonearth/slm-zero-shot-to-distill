@@ -68,9 +68,8 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
 
     # ========================================================================
-    # TODO: paste the inference body from
-    #   auto-research-indeed/labeler_slm/experiments/07_eval_finetuned.py
-    # OR import from steps/03_zero_shot_eval and pass `peft_adapter=...`.
+    # TODO: paste your team's adapter-eval inference body here, OR
+    # import from steps/03_zero_shot_eval and pass `peft_adapter=...`.
     #
     # The implementation pattern:
     #   1. Load base model + tokenizer.

@@ -100,8 +100,9 @@ Two non-negotiables for the teacher call:
 
 Convert the teacher JSON into the JSONL the trainer expects:
 `{"messages": [...], "teacher_probs": [p0, p1, p2, p3]}`. The reference
-implementation lives at `auto-research-indeed/labeler_slm/experiments/
-05_prepare_sft_data.py`. Port it across or call it directly.
+implementation is `steps/05_prepare_sft_data_template.py` (copy, drop
+the `_template` suffix, edit the `EDIT_ME` block to match your dataset
+schema, then run).
 
 For a hard-label baseline (no KL), drop the `teacher_probs` field and
 the trainer falls back to standard SFT.

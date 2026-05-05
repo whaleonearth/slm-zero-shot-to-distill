@@ -12,13 +12,13 @@ REQUIREMENTS:
     `teacher_probs` (list of length n_classes). Generate this with
     `05_prepare_sft_data.py` (TODO: port from labeler_slm).
   - GPU with >=24 GB VRAM for 4B / 9B at max-seq-length 2048 / 1536.
-  - Inside SageMaker: this script auto-detects `indeed.loom` and writes to
-    SM_MODEL_DIR. Outside, it uses --output-dir directly.
+  - Inside an AWS SageMaker training job: the script writes to
+    SM_MODEL_DIR if that env var is set. Outside, it uses --output-dir
+    directly.
 
-The full canonical implementation lives at:
-    auto-research-indeed/labeler_slm/experiments/06_sft_finetune.py
-Port it across (or pip-install your team's training package) and replace the
-TODO block below.
+The full canonical implementation is the trainer your team uses; port
+it across (or pip-install your team's training package) and replace
+the TODO block below.
 
 Usage:
     python3 steps/04_distill_dora_template.py \\
@@ -85,9 +85,8 @@ def main() -> None:
     print(f"Config: {cfg_out}")
 
     # ========================================================================
-    # TODO: paste the body of
-    #   auto-research-indeed/labeler_slm/experiments/06_sft_finetune.py
-    # here, OR pip-install the training package and call its `train(args)`.
+    # TODO: paste your team's KL+DoRA trainer body here, OR pip-install
+    # the training package and call its `train(args)` entrypoint.
     #
     # The reference implementation handles:
     #   - PEFT LoRA / DoRA setup (use_dora=True for DoRA)
