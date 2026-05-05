@@ -1,0 +1,7 @@
+# Croissant lean-JSONL splits (sha256)
+
+Each line: <relative-path>  <sha256>  <n_rows>  (skipped: <n_skipped>)
+data/llmjudge_gpt51_teacher/dev.jsonl  4026212cb02b4a25628e3e6d2b714e8d6b0fdb46e857128a459f99521b832408  rows=7262  skipped=1
+data/llmjudge_gpt51_teacher/test.jsonl  e81403be28844556832216d96a3859309c235c11000e2b0161bbcd97faae4bf7  rows=4423  skipped=0
+data/resume_jd_match_gpt51_teacher/train.jsonl  35d3b7364cfea2454188d46da784a242f0b729950e4c854f01f3ab0d80c09192  rows=6241  skipped=0
+data/resume_jd_match_gpt51_teacher/test.jsonl  53c2b0d9e4bcca6421fbe3902f6736ff80de0c4c77117602b2fef6c034da9ae7  rows=1759  skipped=0

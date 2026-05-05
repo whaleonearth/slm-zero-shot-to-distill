@@ -1,0 +1,206 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "resume-jd-match-gpt51-teacher",
+  "description": "GPT-5.1 teacher labels and top-k verdict-token log-probabilities for the resume-jd-match Hugging Face dataset, a 3-class ordinal resume / job-description matching benchmark. Augments the source dataset with one new annotation layer. Schema: stable row id (idx), human_label, teacher_label, and teacher_top_logprobs. Source resume and job_description text are not redistributed here; consumers join against the upstream Hugging Face dataset. Splits: train=6,241, test=1,759. Teacher--human linear-weighted Cohen's kappa = 0.131; this dataset is the mis-calibrated-teacher reference point in the paper. Released specifically to support studies of distillation failure modes; not appropriate for hiring use.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "alternateName": [
+    "resume-jd-match GPT-5.1 Teacher Labels",
+    "resume-jd-match-gpt51-teacher"
+  ],
+  "url": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/",
+  "version": "1.0.0",
+  "datePublished": "2026-05-06",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Anonymous (NeurIPS 2026 double-blind)",
+    "url": "https://neurips.cc/Conferences/2026"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "Anonymous (NeurIPS 2026 double-blind)"
+  },
+  "isAccessibleForFree": true,
+  "codeRepository": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1",
+  "keywords": [
+    "knowledge distillation",
+    "resume screening",
+    "ordinal classification",
+    "GPT-5.1",
+    "teacher logprobs",
+    "fidelity-generalization paradox",
+    "class-imbalance amplification",
+    "evaluation methodology"
+  ],
+  "citeAs": "@inproceedings{anonymous2026distillfails,\n  title={When LLM Distillation Fails: A Cross-Dataset Diagnostic for Ordinal Labelers},\n  author={Anonymous},\n  booktitle={NeurIPS 2026 Evaluations and Datasets Track},\n  year={2026}\n}",
+  "sameAs": "https://huggingface.co/datasets/facehuggerapoorv/resume-jd-match",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "train.jsonl",
+      "name": "train.jsonl",
+      "description": "Train split records (one JSON object per line). Each row carries a stable row index inherited from the source HF dataset, the human relevance label, the GPT-5.1 argmax label, and the renormalized 3-class probability vector at the verdict-token position. n=6,241 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_resume-jd-match_gpt-5.1_train.json).",
+      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/train.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "35d3b7364cfea2454188d46da784a242f0b729950e4c854f01f3ab0d80c09192"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "test.jsonl",
+      "name": "test.jsonl",
+      "description": "Test split records (one JSON object per line). Same schema as train.jsonl. n=1,759 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_resume-jd-match_gpt-5.1_test.json).",
+      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/test.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "53c2b0d9e4bcca6421fbe3902f6736ff80de0c4c77117602b2fef6c034da9ae7"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "records",
+      "name": "records",
+      "description": "One example per row, in either train.jsonl or test.jsonl. Each row carries a row index (idx), the human relevance label, the GPT-5.1 argmax label, and the renormalized 3-class teacher probability vector at the verdict-token position. The natural-language resume and job_description strings are not redistributed here; consumers join on idx against the upstream resume-jd-match HF dataset to recover the source text.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "records/idx",
+          "name": "idx",
+          "description": "Row index inherited from the source HF dataset, stable across reruns. Use this to join against the upstream resume-jd-match HF release for the resume / job_description strings.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "train.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.idx"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/human_label",
+          "name": "human_label",
+          "description": "Human-annotated 3-class ordinal label. 0=Poor Fit, 1=Potential Fit, 2=Good Fit.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "train.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.human_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/teacher_label",
+          "name": "teacher_label",
+          "description": "GPT-5.1 argmax label, sampled at temperature 0 with label-first prompt. Same 3-class ordinal scale as human_label. Note: teacher-human linear-weighted kappa is only 0.131 on this dataset (paper Table 1).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "train.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.teacher_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/teacher_top_logprobs",
+          "name": "teacher_top_logprobs",
+          "description": "Top-k log-probability vector at the verdict-digit token position, renormalized over the three label classes (length 3, sums to 1.0). Stored as a sequence of float32 values rounded to 6 decimal places.",
+          "dataType": "sc:Float",
+          "repeated": true,
+          "source": {
+            "fileObject": {
+              "@id": "train.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.teacher_top_logprobs[*]"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cr:examples": {
+    "splits": {
+      "train": {
+        "row_count": 6241
+      },
+      "test": {
+        "row_count": 1759
+      }
+    }
+  },
+  "rai:hasSyntheticData": false,
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://huggingface.co/datasets/facehuggerapoorv/resume-jd-match",
+      "name": "facehuggerapoorv/resume-jd-match"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "name": "GPT-5.1 teacher-label annotation",
+    "description": "Each upstream resume/job-description pair was sent to GPT-5.1 with temperature=0, logprobs=True, top_logprobs=5, and a label-first prompt. The released fields are the argmax teacher label and the renormalized three-class probability vector at the verdict token."
+  },
+  "rai:dataCollection": "Source resume / job-description pairs and human relevance labels are inherited verbatim from the resume-jd-match Hugging Face dataset. We did not collect new resumes, job descriptions, or human labels.",
+  "rai:dataAnnotation": "We added GPT-5.1 teacher predictions to the existing examples. Annotation procedure mirrors the LLMJudge release: model='gpt-5.1', temperature=0, logprobs=True, top_logprobs=5, label-first prompt requesting a 3-class ordinal verdict (0=Poor Fit, 1=Potential Fit, 2=Good Fit). We store argmax label and renormalized top-k probability vector over the three classes.",
+  "rai:dataPreprocessing": "Splits: train (n=6,241), test (n=1,759). We did not re-shuffle or re-split. We did discover and fix a right-truncation bug in our training pipeline that initially clipped the verdict cue from long examples; this affected our internal distillation runs but does not affect the released label values, which are produced from full-length API calls.",
+  "rai:dataUseCases": "(i) Studying knowledge distillation under teacher--human mis-calibration: teacher--human linear kappa is only 0.131 on this release. (ii) Reproducing the Fidelity-Generalization Paradox documented in the accompanying paper, where students gain large agreement with the teacher (+0.099 to +0.291) but near-zero agreement with humans. (iii) Benchmarking calibration audits and pre-flight diagnostics on a known mis-calibrated-teacher case.",
+  "rai:dataBiases": "The source resume-jd-match dataset reflects the resume / job-description distributions of its origin platform; certain industries, role levels, and language varieties are likely over-represented. Critically, the GPT-5.1 teacher predicts the rare positive class ('Good Fit') only 5.3% of the time on test, while humans label it 26.0% of the time -- a factor-of-5 class-distribution mismatch that downstream students inherit and amplify.",
+  "rai:dataLimitations": "Same API-version and top-k truncation caveats as the LLMJudge release. In addition: teacher labels on this dataset are demonstrably mis-calibrated against humans and should NOT be used as ground truth. We release them precisely because that mis-calibration is the scientifically interesting object of study; production use requires human relabeling.",
+  "rai:dataSocialImpact": "Resume / job-fit decisions can have direct hiring consequences. We release this artifact only for evaluation methodology research, not for deployment in hiring decisions. Per the paper's pre-flight protocol, the teacher--human kappa of 0.131 places this dataset firmly in the BLOCK regime (kappa < 0.15) where distillation will inherit teacher mis-calibration. We document this prominently to discourage uncritical downstream use.",
+  "rai:dataLicenses": "The new teacher-label and top-logprobs fields are released under CC BY 4.0. The source resume-jd-match HF dataset (facehuggerapoorv/resume-jd-match) does not list an explicit license string on its dataset card as of May 2026; consumers must obtain the source text directly from the HuggingFace dataset and comply with whatever license the dataset author publishes. We do not redistribute the source resume, job_description, or human_label fields.",
+  "rai:personalSensitiveInformation": "Resumes by their nature contain quasi-personal information (work history, education). We did not perform additional PII screening beyond what the source dataset already applied. Consumers should treat this dataset as containing potentially identifying free-text and follow appropriate data governance.",
+  "rai:dataMaintenance": "Maintained by the paper authors. Errata or schema changes tracked via the dataset version field; pin to a specific release."
+}

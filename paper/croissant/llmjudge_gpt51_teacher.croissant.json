@@ -1,0 +1,225 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "llmjudge-gpt51-teacher",
+  "description": "GPT-5.1 teacher labels and top-k verdict-token log-probabilities for the LLMJudge TREC 2024 query-passage relevance benchmark. Augments the original LLMJudge release with one new annotation layer (the frontier-LLM teacher distribution) so distillation researchers can reproduce the experiments in the accompanying paper without re-paying API costs. Schema: join keys (query_id, doc_id), human_label, teacher_label, and teacher_top_logprobs. Source query and passage text are not redistributed here; consumers join against the upstream LLMJudge release. Splits: dev=7,262 materialized rows, test=4,423. Teacher--human linear-weighted Cohen's kappa = 0.376 on dev; this dataset is the calibrated-teacher reference point in the paper.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "alternateName": [
+    "LLMJudge GPT-5.1 Teacher Labels",
+    "llmjudge-gpt51-teacher"
+  ],
+  "url": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/",
+  "version": "1.0.0",
+  "datePublished": "2026-05-06",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Anonymous (NeurIPS 2026 double-blind)",
+    "url": "https://neurips.cc/Conferences/2026"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "Anonymous (NeurIPS 2026 double-blind)"
+  },
+  "isAccessibleForFree": true,
+  "codeRepository": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1",
+  "keywords": [
+    "knowledge distillation",
+    "LLM-as-judge",
+    "ordinal classification",
+    "TREC",
+    "passage relevance",
+    "GPT-5.1",
+    "teacher logprobs",
+    "evaluation methodology"
+  ],
+  "citeAs": "@inproceedings{anonymous2026distillfails,\n  title={When LLM Distillation Fails: A Cross-Dataset Diagnostic for Ordinal Labelers},\n  author={Anonymous},\n  booktitle={NeurIPS 2026 Evaluations and Datasets Track},\n  year={2026}\n}",
+  "sameAs": "https://llm4eval.github.io/LLMJudge/",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "dev.jsonl",
+      "name": "dev.jsonl",
+      "description": "Dev split records (one JSON object per line). Each row carries the LLMJudge query and document identifiers, the TREC human relevance label, the GPT-5.1 argmax label, and the renormalized 4-class probability vector derived from the verdict-token top-5 logprobs. n=7,262 rows (1 row dropped for missing verdict logprobs in the source dump). Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_llmjudge_gpt-5.1_dev.json).",
+      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/dev.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "4026212cb02b4a25628e3e6d2b714e8d6b0fdb46e857128a459f99521b832408"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "test.jsonl",
+      "name": "test.jsonl",
+      "description": "Test split records (one JSON object per line). Same schema as dev.jsonl. n=4,423 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_llmjudge_gpt-5.1_test.json).",
+      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/test.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "e81403be28844556832216d96a3859309c235c11000e2b0161bbcd97faae4bf7"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "records",
+      "name": "records",
+      "description": "One example per row, in either dev.jsonl or test.jsonl. Each row carries the LLMJudge identifiers, the TREC human relevance label, the GPT-5.1 argmax label, and the renormalized 4-class teacher probability vector at the verdict-token position. The natural-language query and passage strings are not included here; consumers join on (query_id, doc_id) against the upstream LLMJudge release to recover the source text.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "records/query_id",
+          "name": "query_id",
+          "description": "TREC query identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dev.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.query_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/doc_id",
+          "name": "doc_id",
+          "description": "TREC passage / document identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dev.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.doc_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/human_label",
+          "name": "human_label",
+          "description": "TREC human relevance label, ordinal 4-class. 0=Irrelevant, 1=Related, 2=Highly Relevant, 3=Perfectly Relevant.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "dev.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.human_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/teacher_label",
+          "name": "teacher_label",
+          "description": "GPT-5.1 argmax label, sampled at temperature 0 with label-first prompt. Same 4-class ordinal scale as human_label.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "dev.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.teacher_label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "records/teacher_top_logprobs",
+          "name": "teacher_top_logprobs",
+          "description": "Top-k log-probability vector at the verdict-digit token position from the OpenAI Chat Completions logprobs endpoint with logprobs=True, top_logprobs=5. Stored as the GPT-5.1 distribution renormalized over the four label classes (length 4, sums to 1.0). Stored as a sequence of float32 values rounded to 6 decimal places.",
+          "dataType": "sc:Float",
+          "repeated": true,
+          "source": {
+            "fileObject": {
+              "@id": "dev.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.teacher_top_logprobs[*]"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cr:examples": {
+    "splits": {
+      "dev": {
+        "row_count": 7262
+      },
+      "test": {
+        "row_count": 4423
+      }
+    }
+  },
+  "rai:hasSyntheticData": false,
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://llm4eval.github.io/LLMJudge/",
+      "name": "LLMJudge benchmark"
+    },
+    {
+      "@id": "https://arxiv.org/abs/2408.08896",
+      "name": "LLMJudge: LLMs for Relevance Judgments"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "name": "GPT-5.1 teacher-label annotation",
+    "description": "Each upstream LLMJudge query/passage pair was sent to GPT-5.1 with temperature=0, logprobs=True, top_logprobs=5, and a label-first prompt. The released fields are the argmax teacher label and the renormalized four-class probability vector at the verdict token."
+  },
+  "rai:dataCollection": "Source query/passage pairs are inherited verbatim from the LLMJudge TREC 2024 benchmark (Rahmani et al., 2024), which itself derives from MS MARCO passages and TREC Deep Learning topics. We did not collect new queries, passages, or human relevance labels.",
+  "rai:dataAnnotation": "We added a single new layer of annotation: GPT-5.1 teacher predictions. Annotation procedure: each (query, passage) pair was sent to OpenAI chat.completions.create with model='gpt-5.1', temperature=0, logprobs=True, top_logprobs=5, and a label-first prompt asking the model to emit a single relevance digit (0--3) before any rationale. We extract (a) the argmax digit ('teacher_label') and (b) the top-k log-probability vector at the verdict-digit token position renormalized over the four label classes ('teacher_top_logprobs'). No human review of teacher outputs was performed.",
+  "rai:dataPreprocessing": "Splits inherit the official LLMJudge dev/test partitions (n=7,263 dev, n=4,423 test). Train split is constructed by combining the LLMJudge auxiliary training data with the dev split, used only for KL distillation experiments and never for evaluation. No deduplication, filtering, or rebalancing was performed beyond what is in the source release.",
+  "rai:dataUseCases": "(i) Reproducing the KL distillation and hard-label SFT experiments in the accompanying paper without re-paying GPT-5.1 API costs. (ii) Studying calibration / fidelity-vs-generalization properties of frontier-LLM teachers on a calibrated-teacher benchmark (teacher--human kappa_lin = 0.376). (iii) Benchmarking new distillation methods against the recipe documented in the paper. (iv) Studying the effect of teacher confidence and class imbalance on downstream students.",
+  "rai:dataBiases": "Inherits the topic, query, and passage biases of TREC Deep Learning / MS MARCO, including over-representation of English news/web content and under-representation of long-tail or non-English queries. The added GPT-5.1 teacher labels carry the biases of the model and its safety tuning; teacher--human linear kappa is 0.376, which means the teacher agrees with humans well on this benchmark but with non-trivial residual disagreement that consumers should account for.",
+  "rai:dataLimitations": "Teacher labels are point-in-time outputs of GPT-5.1 captured at a fixed API version; downstream re-querying may produce different distributions. Top_logprobs=5 is the API maximum and may truncate probability mass for examples where the verdict token has more than 5 plausible alternatives; we renormalize over the four label classes only. The dataset does not include reasoning traces, only the verdict-token distribution.",
+  "rai:dataSocialImpact": "Re-releasing teacher labels lowers the cost of distillation research and improves reproducibility, but may also encourage uncritical adoption of frontier-LLM teachers in production relevance pipelines without calibration audits. The paper accompanying this release explicitly argues for a 200-row pre-flight before deployment to mitigate that risk.",
+  "rai:dataLicenses": "The new teacher-label and top-logprobs fields are released under CC BY 4.0. Use of the underlying query, passage, and human-label fields is governed by the LLMJudge / TREC 2024 / MS MARCO licenses (research use); consumers must comply with both.",
+  "rai:personalSensitiveInformation": "No personal or sensitive information is added by this release. Source passages are inherited from MS MARCO web crawl and TREC; users should consult the original release for its handling of any incidentally occurring personal information.",
+  "rai:dataMaintenance": "Maintained by the paper authors. Errata, corrections to teacher labels, or schema changes will be tracked via the dataset version field; users should pin to a specific release."
+}

@@ -19,6 +19,14 @@ outputs/
 !*.example.json
 !docs/**/*.json
 
+# Croissant metadata + lean teacher-label splits accompany the paper
+!paper/croissant/
+!paper/croissant/**
+!paper/croissant/**/*.json
+!paper/croissant/**/*.jsonl
+!paper/croissant/data/
+!paper/croissant/data/**
+
 # model weights
 *.safetensors
 *.bin
