@@ -29,7 +29,6 @@
     "format": "cr:format",
     "includes": "cr:includes",
     "isLiveDataset": "cr:isLiveDataset",
-    "jsonPath": "cr:jsonPath",
     "key": "cr:key",
     "md5": "cr:md5",
     "parentField": "cr:parentField",
@@ -43,7 +42,8 @@
     "separator": "cr:separator",
     "source": "cr:source",
     "subField": "cr:subField",
-    "transform": "cr:transform"
+    "transform": "cr:transform",
+    "jsonPath": "cr:jsonPath"
   },
   "@type": "sc:Dataset",
   "name": "llmjudge-gpt51-teacher",
@@ -53,7 +53,7 @@
     "LLMJudge GPT-5.1 Teacher Labels",
     "llmjudge-gpt51-teacher"
   ],
-  "url": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/",
+  "url": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/tree/main/data/llmjudge_gpt51_teacher",
   "version": "1.0.0",
   "datePublished": "2026-05-06",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -86,7 +86,7 @@
       "@id": "dev.jsonl",
       "name": "dev.jsonl",
       "description": "Dev split records (one JSON object per line). Each row carries the LLMJudge query and document identifiers, the TREC human relevance label, the GPT-5.1 argmax label, and the renormalized 4-class probability vector derived from the verdict-token top-5 logprobs. n=7,262 rows (1 row dropped for missing verdict logprobs in the source dump). Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_llmjudge_gpt-5.1_dev.json).",
-      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/dev.jsonl",
+      "contentUrl": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/resolve/main/data/llmjudge_gpt51_teacher/dev.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "4026212cb02b4a25628e3e6d2b714e8d6b0fdb46e857128a459f99521b832408"
     },
@@ -95,7 +95,7 @@
       "@id": "test.jsonl",
       "name": "test.jsonl",
       "description": "Test split records (one JSON object per line). Same schema as dev.jsonl. n=4,423 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_llmjudge_gpt-5.1_test.json).",
-      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/llmjudge_gpt51_teacher/test.jsonl",
+      "contentUrl": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/resolve/main/data/llmjudge_gpt51_teacher/test.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "e81403be28844556832216d96a3859309c235c11000e2b0161bbcd97faae4bf7"
     }
@@ -118,7 +118,7 @@
               "@id": "dev.jsonl"
             },
             "extract": {
-              "jsonPath": "$.query_id"
+              "column": "query_id"
             }
           }
         },
@@ -133,7 +133,7 @@
               "@id": "dev.jsonl"
             },
             "extract": {
-              "jsonPath": "$.doc_id"
+              "column": "doc_id"
             }
           }
         },
@@ -148,7 +148,7 @@
               "@id": "dev.jsonl"
             },
             "extract": {
-              "jsonPath": "$.human_label"
+              "column": "human_label"
             }
           }
         },
@@ -163,7 +163,7 @@
               "@id": "dev.jsonl"
             },
             "extract": {
-              "jsonPath": "$.teacher_label"
+              "column": "teacher_label"
             }
           }
         },
@@ -179,7 +179,7 @@
               "@id": "dev.jsonl"
             },
             "extract": {
-              "jsonPath": "$.teacher_top_logprobs[*]"
+              "column": "teacher_top_logprobs"
             }
           }
         }

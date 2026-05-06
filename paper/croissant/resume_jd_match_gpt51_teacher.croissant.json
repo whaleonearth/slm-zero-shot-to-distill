@@ -29,7 +29,6 @@
     "format": "cr:format",
     "includes": "cr:includes",
     "isLiveDataset": "cr:isLiveDataset",
-    "jsonPath": "cr:jsonPath",
     "key": "cr:key",
     "md5": "cr:md5",
     "parentField": "cr:parentField",
@@ -43,7 +42,8 @@
     "separator": "cr:separator",
     "source": "cr:source",
     "subField": "cr:subField",
-    "transform": "cr:transform"
+    "transform": "cr:transform",
+    "jsonPath": "cr:jsonPath"
   },
   "@type": "sc:Dataset",
   "name": "resume-jd-match-gpt51-teacher",
@@ -53,7 +53,7 @@
     "resume-jd-match GPT-5.1 Teacher Labels",
     "resume-jd-match-gpt51-teacher"
   ],
-  "url": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/",
+  "url": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/tree/main/data/resume_jd_match_gpt51_teacher",
   "version": "1.0.0",
   "datePublished": "2026-05-06",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -86,7 +86,7 @@
       "@id": "train.jsonl",
       "name": "train.jsonl",
       "description": "Train split records (one JSON object per line). Each row carries a stable row index inherited from the source HF dataset, the human relevance label, the GPT-5.1 argmax label, and the renormalized 3-class probability vector at the verdict-token position. n=6,241 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_resume-jd-match_gpt-5.1_train.json).",
-      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/train.jsonl",
+      "contentUrl": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/resolve/main/data/resume_jd_match_gpt51_teacher/train.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "35d3b7364cfea2454188d46da784a242f0b729950e4c854f01f3ab0d80c09192"
     },
@@ -95,7 +95,7 @@
       "@id": "test.jsonl",
       "name": "test.jsonl",
       "description": "Test split records (one JSON object per line). Same schema as train.jsonl. n=1,759 rows. Materialized by experiments/14_emit_croissant_splits.py from the source teacher dump (output/teacher_resume-jd-match_gpt-5.1_test.json).",
-      "contentUrl": "https://anonymous.4open.science/r/slm-zero-shot-to-distill-A8E1/paper/croissant/data/resume_jd_match_gpt51_teacher/test.jsonl",
+      "contentUrl": "https://huggingface.co/datasets/anonymous2026whl/gpt51-teacher-labels/resolve/main/data/resume_jd_match_gpt51_teacher/test.jsonl",
       "encodingFormat": "application/jsonlines",
       "sha256": "53c2b0d9e4bcca6421fbe3902f6736ff80de0c4c77117602b2fef6c034da9ae7"
     }
@@ -118,7 +118,7 @@
               "@id": "train.jsonl"
             },
             "extract": {
-              "jsonPath": "$.idx"
+              "column": "idx"
             }
           }
         },
@@ -133,7 +133,7 @@
               "@id": "train.jsonl"
             },
             "extract": {
-              "jsonPath": "$.human_label"
+              "column": "human_label"
             }
           }
         },
@@ -148,7 +148,7 @@
               "@id": "train.jsonl"
             },
             "extract": {
-              "jsonPath": "$.teacher_label"
+              "column": "teacher_label"
             }
           }
         },
@@ -164,7 +164,7 @@
               "@id": "train.jsonl"
             },
             "extract": {
-              "jsonPath": "$.teacher_top_logprobs[*]"
+              "column": "teacher_top_logprobs"
             }
           }
         }
