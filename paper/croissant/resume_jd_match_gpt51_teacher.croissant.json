@@ -181,7 +181,7 @@
       }
     }
   },
-  "rai:hasSyntheticData": false,
+  "rai:hasSyntheticData": true,
   "prov:wasDerivedFrom": [
     {
       "@id": "https://huggingface.co/datasets/facehuggerapoorv/resume-jd-match",
